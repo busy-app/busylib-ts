@@ -238,13 +238,11 @@ export interface paths {
     /**
      * Get application settings
      * @description Returns the complete settings document; the first request materializes it from the schema defaults.
-     *
      */
     get: operations['getAppSettings'];
     /**
      * Set application settings
      * @description Replaces the settings document: every field must be present and valid, with a version matching the application settings; unknown keys are dropped.
-     *
      */
     put: operations['setAppSettings'];
     post?: never;
@@ -253,6 +251,26 @@ export interface paths {
      * @description Resets every field to its schema default.
      */
     delete: operations['resetAppSettings'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/apps/running': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /**
+     * Get the running application
+     * @description Returns the ID of the currently running JavaScript application.
+     */
+    get: operations['getRunningApp'];
+    put?: never;
+    post?: never;
+    delete?: never;
     options?: never;
     head?: never;
     patch?: never;
@@ -268,14 +286,12 @@ export interface paths {
     /**
      * Get the app queue contents
      * @description Get the current status of the app management queue.
-     *
      */
     get: operations['getAppQueue'];
     put?: never;
     /**
      * Add operation(s) to the app queue
      * @description Add specified operations to the app management queue.
-     *
      */
     post: operations['addToAppQueue'];
     delete?: never;
@@ -296,7 +312,6 @@ export interface paths {
     /**
      * Cancel operation or clear the app queue
      * @description Cancel a queued operation by its queue ID, or clear the entire queue.
-     *
      */
     post: operations['cancelAppQueue'];
     delete?: never;
@@ -318,7 +333,6 @@ export interface paths {
      * Upload asset file with app ID
      * @description Upload a file to the application-specific assets directory. If the directory does not yet exist, it will be created automatically.
      *     Additionally, if the file name contains a subdirectory, it will be created as well, and the file will be placed inside of it.
-     *
      */
     post: operations['uploadAssetWithAppId'];
     /**
@@ -344,7 +358,6 @@ export interface paths {
      * Draw on display
      * @description Sends drawing data to the display.
      *     Supports JSON-defined display elements.
-     *
      */
     post: operations['drawOnDisplay'];
     /**
@@ -370,7 +383,6 @@ export interface paths {
      * Play audio file
      * @description Plays an audio file from the assets directory.
      *     Supported formats include .snd files.
-     *
      */
     post: operations['playAudio'];
     /**
@@ -806,7 +818,6 @@ export interface paths {
     /**
      * Set display brightness
      * @description Set brightness for one or both displays
-     *
      */
     post: operations['setDisplayBrightness'];
     delete?: never;
@@ -833,6 +844,42 @@ export interface paths {
      * @description Set audio volume value
      */
     post: operations['setAudioVolume'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/power/sleep': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get sleep settings */
+    get: operations['getSleepSettings'];
+    put?: never;
+    /** Set sleep settings */
+    post: operations['setSleepSettings'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/power/charging': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get charging settings */
+    get: operations['getChargingSettings'];
+    put?: never;
+    /** Set срфкпштп settings */
+    post: operations['setChargingSettings'];
     delete?: never;
     options?: never;
     head?: never;
@@ -1131,7 +1178,6 @@ export interface paths {
      * @description WebSocket connection for real-time device status and screen streaming.
      *     Upgrade from HTTP to WebSocket protocol is required.
      *     After connection, client must enable streaming by sending JSON: {"enable": true}
-     *
      */
     get: operations['connectWebSocket'];
     put?: never;
@@ -1388,7 +1434,6 @@ export interface paths {
     /**
      * Set current timestamp
      * @description Sets the RTC timestamp in ISO 8601 format. Time zone qualifier (e.g. Z of UTC or +hh:mm for local time) is required.
-     *
      */
     post: operations['setTimeTimestamp'];
     delete?: never;
@@ -1535,7 +1580,6 @@ export interface paths {
      * @description Starts asynchronous firmware installation from a remote URL.
      *     The update process (download, SHA verification, unpack, prepare, reboot) runs in the background.
      *     Use /update/status to monitor progress.
-     *
      */
     post: operations['installFirmwareUpdate'];
     delete?: never;
@@ -1779,10 +1823,12 @@ export interface components {
        */
       result: string;
     };
-    /** @example {
+    /**
+     * @example {
      *       "error": "Invalid parameter",
      *       "error_code": "invalid_parameter"
-     *     } */
+     *     }
+     */
     Error: {
       /** @description Error message */
       error: string;
@@ -1813,14 +1859,23 @@ export interface components {
       status?: 'error' | 'disconnected' | 'connected';
     };
     AccountBackend: {
-      /** @description MQTT server url to connect to */
+      /**
+       * @description MQTT server url to connect to
+       * @example default
+       * @example mqtts://mqtt.example.com:8883
+       */
       server_url: string;
       /**
        * @description Client certificate type to use
+       * @example default
+       * @example custom
        * @enum {string}
        */
       client_cert_type: 'default' | 'custom' | 'none';
-      /** @description Whether to ignore the server certificate */
+      /**
+       * @description Whether to ignore the server certificate
+       * @example false
+       */
       ignore_server_cert: boolean;
     };
     /**
@@ -1915,8 +1970,14 @@ export interface components {
         [key: string]: unknown;
       };
     };
-    /** @description Numeric identifier of the item in the queue. Starts at 0 for the first queue operation after reset and wraps back to 0 on overflow.
-     *      */
+    AppRunningResult: {
+      app_id: components['schemas']['AppId'];
+    };
+    /**
+     * @description Numeric identifier of the item in the queue. Starts at 0 for the first queue operation after reset and wraps back to 0 on overflow.
+     * @example 0
+     * @example 42
+     */
     AppQueueItemId: number;
     /** @enum {string} */
     AppQueueOperationType: 'install' | 'remove';
@@ -1951,8 +2012,6 @@ export interface components {
     };
     AppQueueRequestOperation: {
       type: components['schemas']['AppQueueOperationType'];
-      url?: components['schemas']['AppUrl'];
-      version?: components['schemas']['AppVersion'];
     };
     /** @description Single item to be sent as an app operation queue command */
     AppQueueRequestItem: {
@@ -1986,7 +2045,8 @@ export interface components {
     ApplicationName: string;
     AssetsPath: string;
     StockPath: string;
-    /** @example {
+    /**
+     * @example {
      *       "application_name": "my_app",
      *       "led_notification_color": "#FF0000FF",
      *       "elements": [
@@ -2019,7 +2079,8 @@ export interface components {
      *           "display": "front"
      *         }
      *       ]
-     *     } */
+     *     }
+     */
     DisplayElements: {
       /** @description Application name for organizing assets */
       application_name: components['schemas']['ApplicationName'];
@@ -2252,7 +2313,11 @@ export interface components {
           path: components['schemas']['AssetsPath'];
         }
       | {
-          /** @description Stock audio file name */
+          /**
+           * @description Path to a stock sound, in the <folder>/<file>.snd format (for example shared/volume_change.snd).
+           * @example shared/volume_change.snd
+           * @example shared/calendar_event_starts.snd
+           */
           stock_path: components['schemas']['StockPath'];
         }
     );
@@ -2443,9 +2508,11 @@ export interface components {
        */
       name: string;
     };
-    /** @example {
+    /**
+     * @example {
      *       "name": "BUSY bar"
-     *     } */
+     *     }
+     */
     NameInfo: {
       /**
        * @description Device name (letters, digits, spaces and common punctuation; no backtick or tilde)
@@ -2466,6 +2533,28 @@ export interface components {
        * @example 50
        */
       volume?: number;
+    };
+    SleepSettings: {
+      /**
+       * @description Sleep mode
+       * @example after_holdoff
+       * @enum {string}
+       */
+      sleep?: 'never' | 'after_holdoff';
+      /**
+       * @description Sleep holdoff duration (in milliseconds). The number of milliseconds that passes in between the mode switch being moved to the OFF position, and the sleep mode actually activating. Only relevant if `mode` is `after_holdoff`.
+       * @default 180000
+       * @example 30000
+       */
+      sleep_holdoff?: number;
+    };
+    ChargingSettings: {
+      /**
+       * @description The charge level in percent which will be maintained while the device is plugged in
+       * @default 100
+       * @example 100
+       */
+      charge_limit?: number;
     };
     SmartHomePairingInfo: {
       /**
@@ -2517,7 +2606,8 @@ export interface components {
        */
       startup?: 'off' | 'on' | 'toggle' | 'last';
     };
-    /** @example {
+    /**
+     * @example {
      *       "list": [
      *         {
      *           "type": "file",
@@ -2529,7 +2619,8 @@ export interface components {
      *           "name": "assets"
      *         }
      *       ]
-     *     } */
+     *     }
+     */
     StorageList: {
       /** @description Array of elements to display */
       list: components['schemas']['StorageListElement'][];
@@ -2589,9 +2680,11 @@ export interface components {
      * @description Frame for requested display encoded in base64
      */
     ScreenResponse: string;
-    /** @example {
+    /**
+     * @example {
      *       "api_semver": "0.0.0"
-     *     } */
+     *     }
+     */
     VersionInfo: {
       /**
        * @description API SemVer
@@ -2599,9 +2692,11 @@ export interface components {
        */
       api_semver: string;
     };
-    /** @example {
+    /**
+     * @example {
      *       "type": "usb"
-     *     } */
+     *     }
+     */
     NetworkInterfaceInfo: {
       /**
        * @description Connection type
@@ -2654,7 +2749,6 @@ export interface components {
       otp_timestamp?: number;
       /**
        * @description Summary of firmware signature protection derived from the wireless coprocessor (Si917) NWP and M4 signature state. "secure" - both NWP and M4 firmware signature verification active; "insecure" - neither active; "other" - mixed state (exactly one active); "unknown" - coprocessor info not ready yet.
-       *
        * @example secure
        * @enum {string}
        */
@@ -2779,7 +2873,8 @@ export interface components {
     TimezoneListResponse: {
       list?: components['schemas']['TimezoneInfo'][];
     };
-    /** @example {
+    /**
+     * @example {
      *       "install": {
      *         "is_allowed": true,
      *         "event": "none",
@@ -2797,7 +2892,8 @@ export interface components {
      *         "event": "stop",
      *         "status": "available"
      *       }
-     *     } */
+     *     }
+     */
     UpdateStatus: {
       install?: {
         /** @description Whether update installation is allowed (battery check) */
@@ -2918,9 +3014,10 @@ export interface components {
       /** @example -58 */
       rssi?: number;
     };
-    /** @description Wi-Fi status. Only `state` is always present.
+    /**
+     * @description Wi-Fi status. Only `state` is always present.
      *     Fields `ssid`, `bssid`, `channel`, `rssi`, `security`, and `ip_config` are only included when state is "connected".
-     *      */
+     */
     StatusResponse: {
       /**
        * @example disconnected
@@ -3259,10 +3356,11 @@ export interface operations {
           'application/json': components['schemas']['Error'];
         };
       };
-      /** @description Application conflict. Possible causes:
+      /**
+       * @description Application conflict. Possible causes:
        *     - API version required by the application is not compatible with the firmware.
        *     - A higher-priority application is already running.
-       *      */
+       */
       409: {
         headers: {
           [name: string]: unknown;
@@ -3376,10 +3474,11 @@ export interface operations {
           'application/json': components['schemas']['Error'];
         };
       };
-      /** @description Internal error. Possible causes:
+      /**
+       * @description Internal error. Possible causes:
        *     - Failed to quit from the application that needs to be uninstalled.
        *     - Installer system service is not responding.
-       *      */
+       */
       503: {
         headers: {
           [name: string]: unknown;
@@ -3606,6 +3705,53 @@ export interface operations {
       };
     };
   };
+  getRunningApp: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Done successfully */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AppRunningResult'];
+        };
+      };
+      /** @description No app is running */
+      404: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+      /** @description Unknown internal error */
+      500: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+      /** @description Operation timeout */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
   getAppQueue: {
     parameters: {
       query?: never;
@@ -3615,8 +3761,7 @@ export interface operations {
     };
     requestBody?: never;
     responses: {
-      /** @description Got status successfully.
-       *      */
+      /** @description Got status successfully. */
       200: {
         headers: {
           [name: string]: unknown;
@@ -3625,29 +3770,31 @@ export interface operations {
           'application/json': components['schemas']['AppQueueGetResponse'];
         };
       };
-      /** @description Unknown internal error has occurred.
-       *      */
+      /** @description Unknown internal error has occurred. */
       500: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          /** @example {
+          /**
+           * @example {
            *       "error": "Internal Error"
-           *     } */
+           *     }
+           */
           'application/json': components['schemas']['Error'];
         };
       };
-      /** @description Operation is taking too long.
-       *      */
+      /** @description Operation is taking too long. */
       503: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          /** @example {
+          /**
+           * @example {
            *       "error": "Operation Timeout"
-           *     } */
+           *     }
+           */
           'application/json': components['schemas']['Error'];
         };
       };
@@ -3681,9 +3828,11 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          /** @example {
+          /**
+           * @example {
            *       "error": "Bad Request"
-           *     } */
+           *     }
+           */
           'application/json': components['schemas']['Error'];
         };
       };
@@ -3702,8 +3851,7 @@ export interface operations {
       };
     };
     responses: {
-      /** @description Item(s) removed from queue or entire queue cleared.
-       *      */
+      /** @description Item(s) removed from queue or entire queue cleared. */
       202: {
         headers: {
           [name: string]: unknown;
@@ -3718,48 +3866,53 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          /** @example {
+          /**
+           * @example {
            *       "error": "Bad Request"
-           *     } */
+           *     }
+           */
           'application/json': components['schemas']['Error'];
         };
       };
-      /** @description Item with requested ID is not found.
-       *      */
+      /** @description Item with requested ID is not found. */
       404: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          /** @example {
+          /**
+           * @example {
            *       "error": "Not Found"
-           *     } */
+           *     }
+           */
           'application/json': components['schemas']['Error'];
         };
       };
-      /** @description Unknown internal error has occurred.
-       *      */
+      /** @description Unknown internal error has occurred. */
       500: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          /** @example {
+          /**
+           * @example {
            *       "error": "Internal Error"
-           *     } */
+           *     }
+           */
           'application/json': components['schemas']['Error'];
         };
       };
-      /** @description Operation is taking too long.
-       *      */
+      /** @description Operation is taking too long. */
       503: {
         headers: {
           [name: string]: unknown;
         };
         content: {
-          /** @example {
+          /**
+           * @example {
            *       "error": "Operation Timeout"
-           *     } */
+           *     }
+           */
           'application/json': components['schemas']['Error'];
         };
       };
@@ -4491,6 +4644,112 @@ export interface operations {
     requestBody?: never;
     responses: {
       /** @description Volume set successfully */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SuccessResponse'];
+        };
+      };
+      /** @description Invalid request data */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  getSleepSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Information retrieved successfully */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SleepSettings'];
+        };
+      };
+    };
+  };
+  setSleepSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SleepSettings'];
+      };
+    };
+    responses: {
+      /** @description Sleep settings set successfully */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SuccessResponse'];
+        };
+      };
+      /** @description Invalid request data */
+      400: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['Error'];
+        };
+      };
+    };
+  };
+  getChargingSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Information retrieved successfully */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ChargingSettings'];
+        };
+      };
+    };
+  };
+  setChargingSettings: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ChargingSettings'];
+      };
+    };
+    responses: {
+      /** @description Charging settings set successfully */
       200: {
         headers: {
           [name: string]: unknown;

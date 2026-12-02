@@ -3030,6 +3030,183 @@ exports[`scenarios > appsRemove 1`] = `
 }
 `;
 
+exports[`scenarios > appsRunningGet 1`] = `
+{
+  "405": {
+    "apiSemver": "2.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/apps/running",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "2.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/apps/running",
+      },
+    ],
+  },
+  "JSON error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": {
+          "error": "bad",
+        },
+        "message": "bad",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/apps/running",
+      },
+    ],
+  },
+  "aborted": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": undefined,
+        "message": "Request was aborted",
+        "name": "AbortError",
+        "status": undefined,
+        "statusText": undefined,
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/apps/running",
+      },
+    ],
+  },
+  "ok": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/apps/running",
+      },
+    ],
+  },
+  "text error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": "oops",
+        "message": "oops",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/apps/running",
+      },
+    ],
+  },
+}
+`;
+
 exports[`scenarios > appsSettingsGet 1`] = `
 {
   "405": {
@@ -9516,6 +9693,756 @@ exports[`scenarios > inputSend 1`] = `
         },
         "method": "POST",
         "url": "https://api.busy.app/busybar/input?key=ok",
+      },
+    ],
+  },
+}
+`;
+
+exports[`scenarios > powerChargingGet 1`] = `
+{
+  "405": {
+    "apiSemver": "2.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "2.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "JSON error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": {
+          "error": "bad",
+        },
+        "message": "bad",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "aborted": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": undefined,
+        "message": "Request was aborted",
+        "name": "AbortError",
+        "status": undefined,
+        "statusText": undefined,
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "ok": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "text error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": "oops",
+        "message": "oops",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+}
+`;
+
+exports[`scenarios > powerChargingSet 1`] = `
+{
+  "405": {
+    "apiSemver": "2.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "charge_limit": 80,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "charge_limit": 80,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "2.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "JSON error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": {
+          "error": "bad",
+        },
+        "message": "bad",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "charge_limit": 80,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "aborted": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": undefined,
+        "message": "Request was aborted",
+        "name": "AbortError",
+        "status": undefined,
+        "statusText": undefined,
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "charge_limit": 80,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "ok": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "charge_limit": 80,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+  "text error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": "oops",
+        "message": "oops",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "charge_limit": 80,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/charging",
+      },
+    ],
+  },
+}
+`;
+
+exports[`scenarios > powerSleepGet 1`] = `
+{
+  "405": {
+    "apiSemver": "2.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "2.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "JSON error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": {
+          "error": "bad",
+        },
+        "message": "bad",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "aborted": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": undefined,
+        "message": "Request was aborted",
+        "name": "AbortError",
+        "status": undefined,
+        "statusText": undefined,
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "ok": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "text error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": "oops",
+        "message": "oops",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+}
+`;
+
+exports[`scenarios > powerSleepSet 1`] = `
+{
+  "405": {
+    "apiSemver": "2.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "sleep": "after_holdoff",
+          "sleep_holdoff": 30000,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "sleep": "after_holdoff",
+          "sleep_holdoff": 30000,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "2.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "JSON error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": {
+          "error": "bad",
+        },
+        "message": "bad",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "sleep": "after_holdoff",
+          "sleep_holdoff": 30000,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "aborted": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": undefined,
+        "message": "Request was aborted",
+        "name": "AbortError",
+        "status": undefined,
+        "statusText": undefined,
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "sleep": "after_holdoff",
+          "sleep_holdoff": 30000,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "ok": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "data": {
+        "result": "OK",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "sleep": "after_holdoff",
+          "sleep_holdoff": 30000,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/sleep",
+      },
+    ],
+  },
+  "text error": {
+    "apiSemver": "1.0.0",
+    "outcome": {
+      "error": {
+        "body": "oops",
+        "message": "oops",
+        "name": "Error",
+        "status": 500,
+        "statusText": "Internal Server Error",
+      },
+    },
+    "requests": [
+      {
+        "body": undefined,
+        "headers": {
+          "authorization": "Bearer token",
+        },
+        "method": "GET",
+        "url": "https://api.busy.app/busybar/version",
+      },
+      {
+        "body": {
+          "sleep": "after_holdoff",
+          "sleep_holdoff": 30000,
+        },
+        "headers": {
+          "authorization": "Bearer token",
+          "content-type": "application/json",
+          "x-api-sem-ver": "1.0.0",
+          "x-api-token": "1234",
+        },
+        "method": "POST",
+        "url": "https://api.busy.app/busybar/power/sleep",
       },
     ],
   },

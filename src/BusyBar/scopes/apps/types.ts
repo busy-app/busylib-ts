@@ -6,6 +6,7 @@ export type AppInfo = components['schemas']['AppInfo'];
 export type AppListResult = components['schemas']['AppListResult'];
 export type AppStageResult = components['schemas']['AppStageResult'];
 export type AppSettingsDocument = components['schemas']['AppSettingsDocument'];
+export type AppRunningResult = components['schemas']['AppRunningResult'];
 type AppsInstallQuery = operations['installApp']['parameters']['query'];
 type AppsRemoveQuery = operations['removeApp']['parameters']['query'];
 type AppsLaunchQuery = operations['launchApp']['parameters']['query'];
@@ -47,10 +48,10 @@ export type AppQueueGetResult = components['schemas']['AppQueueGetResponse'];
 type AppQueueRequestOperationSchema = components['schemas']['AppQueueRequestOperation'];
 
 /**
- * Operation to add to the queue: installation needs the URL of an application package, removal does not. The schema states this with `if`/`then`, which the generated types cannot express.
+ * Operation to add to the queue: installation needs the URL of an application package and may name its version, removal does not. The schema declares these fields only in its `if`/`then` branch, which the generated types drop, so they are declared here.
  */
 export type AppQueueRequestOperation =
-  | (Omit<AppQueueRequestOperationSchema, 'type' | 'url'> & Required<Pick<AppQueueRequestOperationSchema, 'url'>> & { type: 'install' })
+  | (Omit<AppQueueRequestOperationSchema, 'type'> & { type: 'install'; url: components['schemas']['AppUrl']; version?: components['schemas']['AppVersion'] })
   | (Omit<AppQueueRequestOperationSchema, 'type'> & { type: 'remove' });
 
 export type AppQueueRequestItem = Omit<components['schemas']['AppQueueRequestItem'], 'operation'> & { operation: AppQueueRequestOperation };
