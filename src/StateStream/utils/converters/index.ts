@@ -10,8 +10,8 @@ import type {
   ConvertedBle,
   ConvertedUpdateState,
   ConvertedCheckState,
-  ConvertedAppQueueState,
-  ConvertedAppQueueEvent,
+  ConvertedAppsState,
+  ConvertedAppsEvent,
   ConvertedStateUpdate,
   ConvertedState
 } from './types';
@@ -87,22 +87,22 @@ export function convertBle(ble: BSB_State.Ble.Ble | null | undefined): Converted
   };
 }
 
-export function convertAppQueueState(state: BSB_State.AppQueueState | null | undefined): ConvertedAppQueueState | null {
+export function convertAppsState(state: BSB_State.Apps.State | null | undefined): ConvertedAppsState | null {
   if (state == null) return null;
   return {
-    ...state
+    detail: state.queueOperationDetail
   };
 }
 
-export function convertAppQueueEvent(event: BSB_State.AppQueueEvent | null | undefined): ConvertedAppQueueEvent | null {
+export function convertAppsEvent(event: BSB_State.Apps.Event | null | undefined): ConvertedAppsEvent | null {
   if (event == null) return null;
   return {
     result:
-      event.result == null
-        ? event.result
+      event.queueOperationResult == null
+        ? event.queueOperationResult
         : {
-            ...event.result,
-            error: convertAppQueueError(event.result.error)
+            ...event.queueOperationResult,
+            error: convertAppQueueError(event.queueOperationResult.error)
           }
   };
 }
@@ -143,8 +143,8 @@ export function convertStateUpdate(update: BSB_State.StateUpdate): ConvertedStat
     ble: convertBle(update.ble),
     updateState: convertUpdateState(update.updateState),
     updateCheck: convertCheckState(update.updateCheck),
-    appQueueState: convertAppQueueState(update.appQueueState),
-    appQueueEvent: convertAppQueueEvent(update.appQueueEvent)
+    appsState: convertAppsState(update.appsState),
+    appsEvent: convertAppsEvent(update.appsEvent)
   }) as ConvertedStateUpdate;
 }
 

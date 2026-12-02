@@ -39,16 +39,16 @@ export interface ConvertedMatter {
     | null;
 }
 
-export interface ConvertedAppQueueState {
-  detail?: (Omit<BSB_State.AppQueueOperationDetail, 'step'> & { step?: AppQueueStep | null }) | null;
+export interface ConvertedAppsState {
+  detail?: (Omit<BSB_State.Apps.QueueOperationDetail, 'step'> & { step?: AppQueueStep | null }) | null;
 }
 
-export interface ConvertedAppQueueOperationResult extends Omit<BSB_State.AppQueueOperationResult, 'error'> {
+export interface ConvertedAppsQueueOperationResult extends Omit<BSB_State.Apps.QueueOperationResult, 'error'> {
   error: AppQueueResultError | null;
 }
 
-export interface ConvertedAppQueueEvent {
-  result?: ConvertedAppQueueOperationResult | null;
+export interface ConvertedAppsEvent {
+  result?: ConvertedAppsQueueOperationResult | null;
 }
 
 export interface ConvertedBle {
@@ -84,8 +84,8 @@ export interface ConvertedStateUpdate {
   ble?: ConvertedBle | null;
   autoUpdateState?: BSB_Update.AutoUpdateState | null;
   timerProfiles?: BSB_Timer.Profiles | null;
-  appQueueState?: ConvertedAppQueueState | null;
-  appQueueEvent?: ConvertedAppQueueEvent | null;
+  appsState?: ConvertedAppsState | null;
+  appsEvent?: ConvertedAppsEvent | null;
 }
 
 export interface ConvertedState {

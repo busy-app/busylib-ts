@@ -69,20 +69,20 @@ const MATTER_STATUS_MAP: Record<BSB_State.MatterCommissioningStatus, MatterCommi
   [BSB_State.MatterCommissioningStatus.FAILED]: 'failed'
 };
 
-const APP_QUEUE_ERROR_MAP: Record<BSB_State.AppQueueError, AppQueueResultError> = {
-  [BSB_State.AppQueueError.OK]: 'ok',
-  [BSB_State.AppQueueError.DOWNLOAD]: 'download',
-  [BSB_State.AppQueueError.UNPACK]: 'unpack',
-  [BSB_State.AppQueueError.MANIFEST]: 'manifest',
-  [BSB_State.AppQueueError.API_VERSION]: 'api_version',
-  [BSB_State.AppQueueError.STORAGE]: 'storage',
-  [BSB_State.AppQueueError.TIMEOUT]: 'timeout',
-  [BSB_State.AppQueueError.NOT_FOUND]: 'not_found',
-  [BSB_State.AppQueueError.QUEUE_FULL]: 'queue_full',
-  [BSB_State.AppQueueError.CANCELLED]: 'cancelled',
-  [BSB_State.AppQueueError.APP_RUNNING]: 'app_running',
-  [BSB_State.AppQueueError.PARAMETER]: 'parameter',
-  [BSB_State.AppQueueError.INTERNAL]: 'internal'
+const APP_QUEUE_ERROR_MAP: Record<BSB_State.Apps.QueueError, AppQueueResultError> = {
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_NONE]: 'ok',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_DOWNLOAD]: 'download',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_UNPACK]: 'unpack',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_MANIFEST]: 'manifest',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_API_VERSION]: 'api_version',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_STORAGE]: 'storage',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_TIMEOUT]: 'timeout',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_NOT_FOUND]: 'not_found',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_QUEUE_FULL]: 'queue_full',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_CANCELLED]: 'cancelled',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_APP_RUNNING]: 'app_running',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_PARAMETER]: 'parameter',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_INTERNAL]: 'internal'
 };
 
 const BLE_STATUS_MAP: Record<BSB_State.Ble.ServiceStatus, BleServiceStatus> = {
@@ -123,6 +123,6 @@ export function convertBleServiceStatus(value: BSB_State.Ble.ServiceStatus | nul
   return convertEnum(BLE_STATUS_MAP, value);
 }
 
-export function convertAppQueueError(value: BSB_State.AppQueueError | null | undefined): AppQueueResultError | null {
+export function convertAppQueueError(value: BSB_State.Apps.QueueError | null | undefined): AppQueueResultError | null {
   return convertEnum(APP_QUEUE_ERROR_MAP, value);
 }

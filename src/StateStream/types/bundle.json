@@ -21,8 +21,8 @@
                 "ble",
                 "autoUpdateState",
                 "timerProfiles",
-                "appQueueState",
-                "appQueueEvent"
+                "appsState",
+                "appsEvent"
               ]
             }
           },
@@ -93,22 +93,24 @@
               "id": 15,
               "protoName": "timer_profiles"
             },
-            "appQueueState": {
-              "type": "BSB_State.AppQueueState",
+            "appsState": {
+              "type": "BSB_State.Apps.State",
               "id": 16,
-              "protoName": "app_queue_state"
+              "protoName": "apps_state"
             },
-            "appQueueEvent": {
-              "type": "BSB_State.AppQueueEvent",
+            "appsEvent": {
+              "type": "BSB_State.Apps.Event",
               "id": 17,
-              "protoName": "app_queue_event"
+              "protoName": "apps_event"
             }
           }
         },
         "State": {
           "oneofs": {
             "_error": {
-              "oneof": ["error"]
+              "oneof": [
+                "error"
+              ]
             }
           },
           "fields": {
@@ -130,84 +132,96 @@
             }
           }
         },
-        "AppQueueError": {
-          "values": {
-            "OK": 0,
-            "DOWNLOAD": 1,
-            "UNPACK": 2,
-            "MANIFEST": 3,
-            "API_VERSION": 4,
-            "STORAGE": 5,
-            "TIMEOUT": 6,
-            "NOT_FOUND": 7,
-            "QUEUE_FULL": 8,
-            "CANCELLED": 9,
-            "APP_RUNNING": 10,
-            "PARAMETER": 11,
-            "INTERNAL": 12
-          }
-        },
-        "AppQueueOperationDetail": {
-          "oneofs": {
-            "_progress": {
-              "oneof": ["progress"]
-            }
-          },
-          "fields": {
-            "itemId": {
-              "type": "uint32",
-              "id": 1,
-              "protoName": "item_id"
-            },
-            "step": {
-              "type": "string",
-              "id": 2
-            },
-            "progress": {
-              "type": "uint32",
-              "id": 3,
-              "options": {
-                "proto3_optional": true
+        "Apps": {
+          "nested": {
+            "QueueError": {
+              "values": {
+                "QUEUE_ERROR_NONE": 0,
+                "QUEUE_ERROR_DOWNLOAD": 1,
+                "QUEUE_ERROR_UNPACK": 2,
+                "QUEUE_ERROR_MANIFEST": 3,
+                "QUEUE_ERROR_API_VERSION": 4,
+                "QUEUE_ERROR_STORAGE": 5,
+                "QUEUE_ERROR_TIMEOUT": 6,
+                "QUEUE_ERROR_NOT_FOUND": 7,
+                "QUEUE_ERROR_QUEUE_FULL": 8,
+                "QUEUE_ERROR_CANCELLED": 9,
+                "QUEUE_ERROR_APP_RUNNING": 10,
+                "QUEUE_ERROR_PARAMETER": 11,
+                "QUEUE_ERROR_INTERNAL": 12
               }
-            }
-          }
-        },
-        "AppQueueOperationResult": {
-          "fields": {
-            "itemId": {
-              "type": "uint32",
-              "id": 1,
-              "protoName": "item_id"
             },
-            "error": {
-              "type": "AppQueueError",
-              "id": 2
-            }
-          }
-        },
-        "AppQueueState": {
-          "oneofs": {
-            "value": {
-              "oneof": ["detail"]
-            }
-          },
-          "fields": {
-            "detail": {
-              "type": "AppQueueOperationDetail",
-              "id": 1
-            }
-          }
-        },
-        "AppQueueEvent": {
-          "oneofs": {
-            "value": {
-              "oneof": ["result"]
-            }
-          },
-          "fields": {
-            "result": {
-              "type": "AppQueueOperationResult",
-              "id": 1
+            "QueueOperationDetail": {
+              "oneofs": {
+                "_progress": {
+                  "oneof": [
+                    "progress"
+                  ]
+                }
+              },
+              "fields": {
+                "itemId": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "item_id"
+                },
+                "step": {
+                  "type": "string",
+                  "id": 2
+                },
+                "progress": {
+                  "type": "uint32",
+                  "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              }
+            },
+            "QueueOperationResult": {
+              "fields": {
+                "itemId": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "item_id"
+                },
+                "error": {
+                  "type": "QueueError",
+                  "id": 2
+                }
+              }
+            },
+            "State": {
+              "oneofs": {
+                "value": {
+                  "oneof": [
+                    "queueOperationDetail"
+                  ]
+                }
+              },
+              "fields": {
+                "queueOperationDetail": {
+                  "type": "QueueOperationDetail",
+                  "id": 1,
+                  "protoName": "queue_operation_detail"
+                }
+              }
+            },
+            "Event": {
+              "oneofs": {
+                "value": {
+                  "oneof": [
+                    "queueOperationResult"
+                  ]
+                }
+              },
+              "fields": {
+                "queueOperationResult": {
+                  "type": "QueueOperationResult",
+                  "id": 1,
+                  "protoName": "queue_operation_result"
+                }
+              }
             }
           }
         },
@@ -233,7 +247,10 @@
         "Brightness": {
           "oneofs": {
             "setting": {
-              "oneof": ["automatic", "manual"]
+              "oneof": [
+                "automatic",
+                "manual"
+              ]
             }
           },
           "fields": {
@@ -294,7 +311,10 @@
         "Power": {
           "oneofs": {
             "state": {
-              "oneof": ["unknown", "known"]
+              "oneof": [
+                "unknown",
+                "known"
+              ]
             }
           },
           "fields": {
@@ -409,7 +429,11 @@
         "Wifi": {
           "oneofs": {
             "wifiState": {
-              "oneof": ["unknown", "inactive", "active"]
+              "oneof": [
+                "unknown",
+                "inactive",
+                "active"
+              ]
             }
           },
           "fields": {
@@ -498,7 +522,9 @@
             "Ble": {
               "oneofs": {
                 "_remoteAddress": {
-                  "oneof": ["remoteAddress"]
+                  "oneof": [
+                    "remoteAddress"
+                  ]
                 }
               },
               "fields": {
@@ -610,7 +636,10 @@
         "CheckState": {
           "oneofs": {
             "status": {
-              "oneof": ["available", "unavailable"]
+              "oneof": [
+                "available",
+                "unavailable"
+              ]
             }
           },
           "fields": {
@@ -818,7 +847,11 @@
         "InputEvent": {
           "oneofs": {
             "event": {
-              "oneof": ["buttonEvent", "switchEvent", "encoderEvent"]
+              "oneof": [
+                "buttonEvent",
+                "switchEvent",
+                "encoderEvent"
+              ]
             }
           },
           "fields": {

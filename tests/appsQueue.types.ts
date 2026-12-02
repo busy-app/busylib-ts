@@ -26,8 +26,8 @@ export function requestOperationTypes(client: BusyBarClient) {
 }
 
 export function streamTypes() {
-  type RunError = NonNullable<NonNullable<NonNullable<ProcessedUpdate['appQueueEvent']>['result']>['error']>;
-  type StreamStep = NonNullable<NonNullable<NonNullable<ProcessedUpdate['appQueueState']>['detail']>['step']>;
+  type RunError = NonNullable<NonNullable<NonNullable<ProcessedUpdate['appsEvent']>['result']>['error']>;
+  type StreamStep = NonNullable<NonNullable<NonNullable<ProcessedUpdate['appsState']>['detail']>['step']>;
 
   // The result error of the state stream is exported under its own name.
   expectTypeOf<RunError>().toEqualTypeOf<AppQueueResultError>();
