@@ -10,6 +10,8 @@ import type {
   ConvertedBle,
   ConvertedUpdateState,
   ConvertedCheckState,
+  ConvertedAppsState,
+  ConvertedAppsEvent,
   ConvertedStateUpdate,
   ConvertedState
 } from './types';
@@ -21,7 +23,8 @@ import {
   convertIpMethod,
   convertIpProtocol,
   convertMatterCommissioningStatus,
-  convertBleServiceStatus
+  convertBleServiceStatus,
+  convertAppQueueError
 } from './state';
 import { convertUpdateEvent, convertUpdateAction, convertUpdateStatus, convertCheckError, convertCheckEvent } from './update';
 
@@ -84,6 +87,26 @@ export function convertBle(ble: BSB_State.Ble.Ble | null | undefined): Converted
   };
 }
 
+export function convertAppsState(state: BSB_State.Apps.State | null | undefined): ConvertedAppsState | null {
+  if (state == null) return null;
+  return {
+    detail: state.queueOperationDetail
+  };
+}
+
+export function convertAppsEvent(event: BSB_State.Apps.Event | null | undefined): ConvertedAppsEvent | null {
+  if (event == null) return null;
+  return {
+    result:
+      event.queueOperationResult == null
+        ? event.queueOperationResult
+        : {
+            ...event.queueOperationResult,
+            error: convertAppQueueError(event.queueOperationResult.error)
+          }
+  };
+}
+
 export function convertUpdateState(updateState: BSB_Update.UpdateState | null | undefined): ConvertedUpdateState | null {
   if (updateState == null) return null;
   return {
@@ -119,7 +142,9 @@ export function convertStateUpdate(update: BSB_State.StateUpdate): ConvertedStat
     matter: convertMatter(update.matter),
     ble: convertBle(update.ble),
     updateState: convertUpdateState(update.updateState),
-    updateCheck: convertCheckState(update.updateCheck)
+    updateCheck: convertCheckState(update.updateCheck),
+    appsState: convertAppsState(update.appsState),
+    appsEvent: convertAppsEvent(update.appsEvent)
   }) as ConvertedStateUpdate;
 }
 

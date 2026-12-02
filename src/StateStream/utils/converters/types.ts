@@ -1,6 +1,7 @@
 import type { BSB_State, BSB_Update, BSB_Input, BSB_Timer, BSB_Frame, BSB_Error } from 'StateStream/types/schema';
-import type { BatteryStatus, WifiConnectionStatus, MatterCommissioningStatus, BleServiceStatus } from './state';
+import type { AppQueueResultError, BatteryStatus, WifiConnectionStatus, MatterCommissioningStatus, BleServiceStatus } from './state';
 import type { components } from 'Global/API';
+import type { AppQueueStep } from 'BusyBar/scopes/apps/types';
 type WifiSecurityMethod = components['schemas']['WifiSecurityMethod'];
 type WifiIpMethod = components['schemas']['WifiIpMethod'];
 type WifiIpType = components['schemas']['WifiIpType'];
@@ -38,6 +39,18 @@ export interface ConvertedMatter {
     | null;
 }
 
+export interface ConvertedAppsState {
+  detail?: (Omit<BSB_State.Apps.QueueOperationDetail, 'step'> & { step?: AppQueueStep | null }) | null;
+}
+
+export interface ConvertedAppsQueueOperationResult extends Omit<BSB_State.Apps.QueueOperationResult, 'error'> {
+  error: AppQueueResultError | null;
+}
+
+export interface ConvertedAppsEvent {
+  result?: ConvertedAppsQueueOperationResult | null;
+}
+
 export interface ConvertedBle {
   status: BleServiceStatus | null;
   remoteAddress?: string | null;
@@ -71,6 +84,8 @@ export interface ConvertedStateUpdate {
   ble?: ConvertedBle | null;
   autoUpdateState?: BSB_Update.AutoUpdateState | null;
   timerProfiles?: BSB_Timer.Profiles | null;
+  appsState?: ConvertedAppsState | null;
+  appsEvent?: ConvertedAppsEvent | null;
 }
 
 export interface ConvertedState {

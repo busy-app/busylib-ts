@@ -20,14 +20,17 @@
                 "timer",
                 "ble",
                 "autoUpdateState",
-                "timerProfiles"
+                "timerProfiles",
+                "appsState",
+                "appsEvent"
               ]
             }
           },
           "fields": {
             "deviceName": {
               "type": "BSB_State.DeviceName",
-              "id": 1
+              "id": 1,
+              "protoName": "device_name"
             },
             "power": {
               "type": "BSB_State.Power",
@@ -39,7 +42,8 @@
             },
             "audioVolume": {
               "type": "BSB_State.AudioVolume",
-              "id": 4
+              "id": 4,
+              "protoName": "audio_volume"
             },
             "wifi": {
               "type": "BSB_State.Wifi",
@@ -47,11 +51,13 @@
             },
             "updateState": {
               "type": "BSB_Update.UpdateState",
-              "id": 6
+              "id": 6,
+              "protoName": "update_state"
             },
             "updateCheck": {
               "type": "BSB_Update.CheckState",
-              "id": 7
+              "id": 7,
+              "protoName": "update_check"
             },
             "timezone": {
               "type": "BSB_State.Timezone",
@@ -79,18 +85,32 @@
             },
             "autoUpdateState": {
               "type": "BSB_Update.AutoUpdateState",
-              "id": 14
+              "id": 14,
+              "protoName": "auto_update_state"
             },
             "timerProfiles": {
               "type": "BSB_Timer.Profiles",
-              "id": 15
+              "id": 15,
+              "protoName": "timer_profiles"
+            },
+            "appsState": {
+              "type": "BSB_State.Apps.State",
+              "id": 16,
+              "protoName": "apps_state"
+            },
+            "appsEvent": {
+              "type": "BSB_State.Apps.Event",
+              "id": 17,
+              "protoName": "apps_event"
             }
           }
         },
         "State": {
           "oneofs": {
             "_error": {
-              "oneof": ["error"]
+              "oneof": [
+                "error"
+              ]
             }
           },
           "fields": {
@@ -108,6 +128,99 @@
               "id": 3,
               "options": {
                 "proto3_optional": true
+              }
+            }
+          }
+        },
+        "Apps": {
+          "nested": {
+            "QueueError": {
+              "values": {
+                "QUEUE_ERROR_NONE": 0,
+                "QUEUE_ERROR_DOWNLOAD": 1,
+                "QUEUE_ERROR_UNPACK": 2,
+                "QUEUE_ERROR_MANIFEST": 3,
+                "QUEUE_ERROR_API_VERSION": 4,
+                "QUEUE_ERROR_STORAGE": 5,
+                "QUEUE_ERROR_TIMEOUT": 6,
+                "QUEUE_ERROR_NOT_FOUND": 7,
+                "QUEUE_ERROR_QUEUE_FULL": 8,
+                "QUEUE_ERROR_CANCELLED": 9,
+                "QUEUE_ERROR_APP_RUNNING": 10,
+                "QUEUE_ERROR_PARAMETER": 11,
+                "QUEUE_ERROR_INTERNAL": 12
+              }
+            },
+            "QueueOperationDetail": {
+              "oneofs": {
+                "_progress": {
+                  "oneof": [
+                    "progress"
+                  ]
+                }
+              },
+              "fields": {
+                "itemId": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "item_id"
+                },
+                "step": {
+                  "type": "string",
+                  "id": 2
+                },
+                "progress": {
+                  "type": "uint32",
+                  "id": 3,
+                  "options": {
+                    "proto3_optional": true
+                  }
+                }
+              }
+            },
+            "QueueOperationResult": {
+              "fields": {
+                "itemId": {
+                  "type": "uint32",
+                  "id": 1,
+                  "protoName": "item_id"
+                },
+                "error": {
+                  "type": "QueueError",
+                  "id": 2
+                }
+              }
+            },
+            "State": {
+              "oneofs": {
+                "value": {
+                  "oneof": [
+                    "queueOperationDetail"
+                  ]
+                }
+              },
+              "fields": {
+                "queueOperationDetail": {
+                  "type": "QueueOperationDetail",
+                  "id": 1,
+                  "protoName": "queue_operation_detail"
+                }
+              }
+            },
+            "Event": {
+              "oneofs": {
+                "value": {
+                  "oneof": [
+                    "queueOperationResult"
+                  ]
+                }
+              },
+              "fields": {
+                "queueOperationResult": {
+                  "type": "QueueOperationResult",
+                  "id": 1,
+                  "protoName": "queue_operation_result"
+                }
               }
             }
           }
@@ -134,7 +247,10 @@
         "Brightness": {
           "oneofs": {
             "setting": {
-              "oneof": ["automatic", "manual"]
+              "oneof": [
+                "automatic",
+                "manual"
+              ]
             }
           },
           "fields": {
@@ -148,7 +264,8 @@
             },
             "actualBrightness": {
               "type": "uint32",
-              "id": 3
+              "id": 3,
+              "protoName": "actual_brightness"
             }
           }
         },
@@ -166,30 +283,38 @@
           "fields": {
             "batteryStatus": {
               "type": "BatteryStatus",
-              "id": 1
+              "id": 1,
+              "protoName": "battery_status"
             },
             "batteryChargePercent": {
               "type": "uint32",
-              "id": 2
+              "id": 2,
+              "protoName": "battery_charge_percent"
             },
             "batteryVoltageMv": {
               "type": "uint32",
-              "id": 3
+              "id": 3,
+              "protoName": "battery_voltage_mv"
             },
             "batteryCurrentMa": {
               "type": "sint32",
-              "id": 4
+              "id": 4,
+              "protoName": "battery_current_ma"
             },
             "usbVoltageMv": {
               "type": "uint32",
-              "id": 5
+              "id": 5,
+              "protoName": "usb_voltage_mv"
             }
           }
         },
         "Power": {
           "oneofs": {
             "state": {
-              "oneof": ["unknown", "known"]
+              "oneof": [
+                "unknown",
+                "known"
+              ]
             }
           },
           "fields": {
@@ -304,7 +429,11 @@
         "Wifi": {
           "oneofs": {
             "wifiState": {
-              "oneof": ["unknown", "inactive", "active"]
+              "oneof": [
+                "unknown",
+                "inactive",
+                "active"
+              ]
             }
           },
           "fields": {
@@ -323,7 +452,8 @@
             "ipAddresses": {
               "rule": "repeated",
               "type": "IpAddress",
-              "id": 4
+              "id": 4,
+              "protoName": "ip_addresses"
             }
           }
         },
@@ -367,7 +497,8 @@
           "fields": {
             "fabricCount": {
               "type": "uint32",
-              "id": 1
+              "id": 1,
+              "protoName": "fabric_count"
             },
             "state": {
               "type": "MatterCommissioningState",
@@ -391,7 +522,9 @@
             "Ble": {
               "oneofs": {
                 "_remoteAddress": {
-                  "oneof": ["remoteAddress"]
+                  "oneof": [
+                    "remoteAddress"
+                  ]
                 }
               },
               "fields": {
@@ -402,6 +535,7 @@
                 "remoteAddress": {
                   "type": "string",
                   "id": 2,
+                  "protoName": "remote_address",
                   "options": {
                     "proto3_optional": true
                   }
@@ -502,7 +636,10 @@
         "CheckState": {
           "oneofs": {
             "status": {
-              "oneof": ["available", "unavailable"]
+              "oneof": [
+                "available",
+                "unavailable"
+              ]
             }
           },
           "fields": {
@@ -589,7 +726,8 @@
             },
             "pixelFormat": {
               "type": "PixelFormat",
-              "id": 5
+              "id": 5,
+              "protoName": "pixel_format"
             },
             "data": {
               "type": "bytes",
@@ -709,21 +847,28 @@
         "InputEvent": {
           "oneofs": {
             "event": {
-              "oneof": ["buttonEvent", "switchEvent", "encoderEvent"]
+              "oneof": [
+                "buttonEvent",
+                "switchEvent",
+                "encoderEvent"
+              ]
             }
           },
           "fields": {
             "buttonEvent": {
               "type": "ButtonEvent",
-              "id": 1
+              "id": 1,
+              "protoName": "button_event"
             },
             "switchEvent": {
               "type": "SwitchEvent",
-              "id": 2
+              "id": 2,
+              "protoName": "switch_event"
             },
             "encoderEvent": {
               "type": "EncoderEvent",
-              "id": 3
+              "id": 3,
+              "protoName": "encoder_event"
             }
           }
         }

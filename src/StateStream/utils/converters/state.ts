@@ -6,6 +6,23 @@ export type BatteryStatus = components['schemas']['StatusPower']['state'];
 export type WifiConnectionStatus = components['schemas']['StatusResponse']['state'];
 export type MatterCommissioningStatus = NonNullable<NonNullable<components['schemas']['SmartHomePairingInfo']['latest_pairing_status']>['value']>;
 export type BleServiceStatus = components['schemas']['BleStatusResponse']['status'];
+/**
+ * Result of an operation from the app queue reported by the state stream: `'ok'` on success, otherwise the reason it failed. Not to be confused with `AppQueueEnqueueError`, the reason an operation was not added to the queue.
+ */
+export type AppQueueResultError =
+  | 'ok'
+  | 'download'
+  | 'unpack'
+  | 'manifest'
+  | 'api_version'
+  | 'storage'
+  | 'timeout'
+  | 'not_found'
+  | 'queue_full'
+  | 'cancelled'
+  | 'app_running'
+  | 'parameter'
+  | 'internal';
 
 type WifiSecurityMethod = components['schemas']['WifiSecurityMethod'];
 type WifiIpMethod = components['schemas']['WifiIpMethod'];
@@ -52,6 +69,22 @@ const MATTER_STATUS_MAP: Record<BSB_State.MatterCommissioningStatus, MatterCommi
   [BSB_State.MatterCommissioningStatus.FAILED]: 'failed'
 };
 
+const APP_QUEUE_ERROR_MAP: Record<BSB_State.Apps.QueueError, AppQueueResultError> = {
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_NONE]: 'ok',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_DOWNLOAD]: 'download',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_UNPACK]: 'unpack',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_MANIFEST]: 'manifest',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_API_VERSION]: 'api_version',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_STORAGE]: 'storage',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_TIMEOUT]: 'timeout',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_NOT_FOUND]: 'not_found',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_QUEUE_FULL]: 'queue_full',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_CANCELLED]: 'cancelled',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_APP_RUNNING]: 'app_running',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_PARAMETER]: 'parameter',
+  [BSB_State.Apps.QueueError.QUEUE_ERROR_INTERNAL]: 'internal'
+};
+
 const BLE_STATUS_MAP: Record<BSB_State.Ble.ServiceStatus, BleServiceStatus> = {
   [BSB_State.Ble.ServiceStatus.RESET]: 'reset',
   [BSB_State.Ble.ServiceStatus.INITIALIZATION]: 'initialization',
@@ -88,4 +121,8 @@ export function convertMatterCommissioningStatus(value: BSB_State.MatterCommissi
 
 export function convertBleServiceStatus(value: BSB_State.Ble.ServiceStatus | null | undefined): BleServiceStatus | null {
   return convertEnum(BLE_STATUS_MAP, value);
+}
+
+export function convertAppQueueError(value: BSB_State.Apps.QueueError | null | undefined): AppQueueResultError | null {
+  return convertEnum(APP_QUEUE_ERROR_MAP, value);
 }
