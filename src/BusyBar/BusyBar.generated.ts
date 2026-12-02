@@ -9,6 +9,7 @@ import {
   appsList,
   appsLaunch,
   appsQuit,
+  appsRunningGet,
   appsSettingsGet,
   appsSettingsSet,
   appsSettingsReset,
@@ -22,6 +23,7 @@ import { bleEnable, bleDisable, bleUnpair, bleStatusGet } from 'BusyBar/scopes/b
 import { busySnapshotGet, busySnapshotSet, busyProfileGet, busyProfileSet } from 'BusyBar/scopes/busy/functions';
 import { displayDraw, displayClear, displayScreenFrameGet, displayBrightnessGet, displayBrightnessSet } from 'BusyBar/scopes/display/functions';
 import { inputSend } from 'BusyBar/scopes/input/functions';
+import { powerSleepGet, powerSleepSet, powerChargingGet, powerChargingSet } from 'BusyBar/scopes/power/functions';
 import {
   settingsAccessGet,
   settingsAccessSet,
@@ -74,6 +76,7 @@ import type { AudioPlayParams, AudioVolumeParams } from 'BusyBar/scopes/audio/ty
 import type { BusyProfileGetParams, BusyProfileSetParams, BusySnapshotSetParams } from 'BusyBar/scopes/busy/types';
 import type { DisplayBrightnessParams, DisplayClearParams, DisplayDrawParams, ScreenFrameGetOptions, ScreenFrameGetParams } from 'BusyBar/scopes/display/types';
 import type { InputKeyParams } from 'BusyBar/scopes/input/types';
+import type { PowerChargingParams, PowerSleepParams } from 'BusyBar/scopes/power/types';
 import type { AccessTokenCreateParams, AccessTokenRevokeParams, HttpAccessParams, NameParams } from 'BusyBar/scopes/settings/types';
 import type { SmartHomeSwitchStateParams } from 'BusyBar/scopes/smartHome/types';
 import type {
@@ -317,6 +320,18 @@ export class BusyBar {
   }
 
   /**
+   * Get the running JavaScript application. Fails with 404 if no application is running.
+   *
+   * @param {RequestOptions} [options] - Optional request options.
+   *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
+   *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.
+   * @returns {Promise<AppRunningResult>} A promise that resolves to the id of the running application.
+   */
+  appsRunningGet(options?: RequestOptions) {
+    return appsRunningGet(this.clientInstance, options);
+  }
+
+  /**
    * Get application settings. Returns the complete settings document; the first request materializes it from the schema defaults.
    *
    * @param {AppsSettingsGetParams} params - Parameters for the settings request.
@@ -436,7 +451,7 @@ export class BusyBar {
    * @param {AudioPlayParams} params - Parameters for audio playback.
    *   @param {AudioPlayParams['application_name']} params.application_name - Application name.
    *   @param {string} [params.path] - Path to the audio file within the app's assets directory.
-   *   @param {string} [params.stock_path] - Stock audio file name. Mutually exclusive with `path`.
+   *   @param {string} [params.stock_path] - Path to a stock sound in the `<folder>/<file>.snd` format, for example `shared/volume_change.snd`. Mutually exclusive with `path`.
    * @param {RequestOptions} [options] - Optional request options.
    *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
    *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.
@@ -681,6 +696,59 @@ export class BusyBar {
    */
   inputSend(params: InputKeyParams, options?: RequestOptions) {
     return inputSend(this.clientInstance, params, options);
+  }
+
+  /**
+   * Get sleep settings: whether the device goes to sleep after the mode switch is moved to OFF, and after what delay.
+   *
+   * @param {RequestOptions} [options] - Optional request options.
+   *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
+   *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.
+   * @returns {Promise<SleepSettings>} A promise that resolves to the sleep settings.
+   */
+  powerSleepGet(options?: RequestOptions) {
+    return powerSleepGet(this.clientInstance, options);
+  }
+
+  /**
+   * Set sleep settings.
+   *
+   * @param {PowerSleepParams} params - Sleep parameters:
+   *   @param {PowerSleepParams['sleep']} [params.sleep] - Sleep mode: `never` or `after_holdoff`.
+   *   @param {PowerSleepParams['sleep_holdoff']} [params.sleep_holdoff] - Delay in milliseconds between moving the mode switch to OFF and going to sleep; only relevant for `after_holdoff`.
+   * @param {RequestOptions} [options] - Optional request options.
+   *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
+   *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.
+   * @returns {Promise<SuccessResponse>} A promise that resolves on success.
+   */
+  powerSleepSet(params: PowerSleepParams, options?: RequestOptions) {
+    return powerSleepSet(this.clientInstance, params, options);
+  }
+
+  /**
+   * Get charging settings: the charge level maintained while the device is plugged in.
+   *
+   * @param {RequestOptions} [options] - Optional request options.
+   *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
+   *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.
+   * @returns {Promise<ChargingSettings>} A promise that resolves to the charging settings.
+   */
+  powerChargingGet(options?: RequestOptions) {
+    return powerChargingGet(this.clientInstance, options);
+  }
+
+  /**
+   * Set charging settings.
+   *
+   * @param {PowerChargingParams} params - Charging parameters:
+   *   @param {PowerChargingParams['charge_limit']} [params.charge_limit] - Charge level in percent maintained while the device is plugged in.
+   * @param {RequestOptions} [options] - Optional request options.
+   *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
+   *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.
+   * @returns {Promise<SuccessResponse>} A promise that resolves on success.
+   */
+  powerChargingSet(params: PowerChargingParams, options?: RequestOptions) {
+    return powerChargingSet(this.clientInstance, params, options);
   }
 
   /**

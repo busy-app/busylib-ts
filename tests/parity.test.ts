@@ -56,6 +56,7 @@ const cases: Case[] = [
   { method: 'appsList', endpoint: 'GET /apps/list', call: (bar, o) => bar.appsList(o) },
   { method: 'appsLaunch', endpoint: 'POST /apps/launch', call: (bar, o) => bar.appsLaunch({ app_id: 'app' }, o) },
   { method: 'appsQuit', endpoint: 'POST /apps/quit', call: (bar, o) => bar.appsQuit(o) },
+  { method: 'appsRunningGet', endpoint: 'GET /apps/running', call: (bar, o) => bar.appsRunningGet(o) },
   { method: 'appsSettingsGet', endpoint: 'GET /apps/settings', call: (bar, o) => bar.appsSettingsGet({ app_id: 'app' }, o) },
   {
     method: 'appsSettingsSet',
@@ -85,7 +86,12 @@ const cases: Case[] = [
 
   // audio
   { method: 'audioPlay', variant: 'path', endpoint: 'POST /audio/play', call: (bar, o) => bar.audioPlay({ application_name: 'app', path: 'a.snd' }, o) },
-  { method: 'audioPlay', variant: 'stock', endpoint: 'POST /audio/play', call: (bar, o) => bar.audioPlay({ application_name: 'app', stock_path: 'beep' }, o) },
+  {
+    method: 'audioPlay',
+    variant: 'stock',
+    endpoint: 'POST /audio/play',
+    call: (bar, o) => bar.audioPlay({ application_name: 'app', stock_path: 'shared/volume_change.snd' }, o)
+  },
   { method: 'audioStop', endpoint: 'DELETE /audio/play', call: (bar, o) => bar.audioStop(o) },
   { method: 'audioVolumeGet', endpoint: 'GET /audio/volume', call: (bar, o) => bar.audioVolumeGet(o) },
   { method: 'audioVolumeSet', endpoint: 'POST /audio/volume', call: (bar, o) => bar.audioVolumeSet({ volume: 50 }, o) },
@@ -142,6 +148,12 @@ const cases: Case[] = [
 
   // input
   { method: 'inputSend', endpoint: 'POST /input', call: (bar, o) => bar.inputSend({ key: 'ok' }, o) },
+
+  // power
+  { method: 'powerSleepGet', endpoint: 'GET /power/sleep', call: (bar, o) => bar.powerSleepGet(o) },
+  { method: 'powerSleepSet', endpoint: 'POST /power/sleep', call: (bar, o) => bar.powerSleepSet({ sleep: 'after_holdoff', sleep_holdoff: 30000 }, o) },
+  { method: 'powerChargingGet', endpoint: 'GET /power/charging', call: (bar, o) => bar.powerChargingGet(o) },
+  { method: 'powerChargingSet', endpoint: 'POST /power/charging', call: (bar, o) => bar.powerChargingSet({ charge_limit: 80 }, o) },
 
   // settings
   { method: 'settingsAccessGet', endpoint: 'GET /access', call: (bar, o) => bar.settingsAccessGet(o) },
@@ -334,7 +346,7 @@ describe('cases', () => {
   test('cover every BusyBar method', () => {
     const fixed = ['constructor', 'client', 'addr', 'apiSemver', 'apiClient', 'setToken', 'setHTTPAccessPassword'];
     const methods = Object.getOwnPropertyNames(BusyBar.prototype).filter((name) => !fixed.includes(name));
-    expect(methods).toHaveLength(83);
+    expect(methods).toHaveLength(88);
     expect([...new Set(cases.map((c) => c.method))].sort()).toEqual(methods.sort());
   });
 

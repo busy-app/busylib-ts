@@ -4,6 +4,7 @@ import type {
   AppListResult,
   AppQueueAddResult,
   AppQueueGetResult,
+  AppRunningResult,
   AppSettingsDocument,
   AppStageResult,
   AppsInstallParams,
@@ -137,6 +138,19 @@ export async function appsLaunch<C extends RequestClient>(client: C, params: App
  */
 export async function appsQuit<C extends RequestClient>(client: C, options?: RequestOptionsFor<C>): Promise<SuccessResponse> {
   return client.POST('/apps/quit', options);
+}
+
+/**
+ * Get the running JavaScript application. Fails with 404 if no application is running.
+ *
+ * @param {RequestClient} client - BUSY Bar client.
+ * @param {RequestOptions} [options] - Optional request options.
+ *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
+ *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.
+ * @returns {Promise<AppRunningResult>} A promise that resolves to the id of the running application.
+ */
+export async function appsRunningGet<C extends RequestClient>(client: C, options?: RequestOptionsFor<C>): Promise<AppRunningResult> {
+  return client.GET('/apps/running', options);
 }
 
 /**

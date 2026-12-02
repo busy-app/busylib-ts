@@ -20,6 +20,8 @@ export * from 'BusyBar/scopes/display/functions';
 export type * from 'BusyBar/scopes/display/types';
 export * from 'BusyBar/scopes/input/functions';
 export type * from 'BusyBar/scopes/input/types';
+export * from 'BusyBar/scopes/power/functions';
+export type * from 'BusyBar/scopes/power/types';
 export * from 'BusyBar/scopes/settings/functions';
 export type * from 'BusyBar/scopes/settings/types';
 export * from 'BusyBar/scopes/smartHome/functions';

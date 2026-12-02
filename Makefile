@@ -22,6 +22,9 @@ generate-api:
 	  echo "export const API_SEMVER = '$$version';"; \
 	} > src/Global/apiSemver.ts
 
+	@echo "Checking what openapi-typescript drops..."
+	@node tools/openapi/check-spec.mjs openapi.yaml
+
 	@echo "Removing openapi.yaml..."
 	@rm openapi.yaml
 
