@@ -5088,7 +5088,7 @@ exports[`scenarios > audioPlay (stock) 1`] = `
       {
         "body": {
           "application_name": "app",
-          "stock_path": "beep",
+          "stock_path": "shared/volume_change.snd",
         },
         "headers": {
           "authorization": "Bearer token",
@@ -5110,7 +5110,7 @@ exports[`scenarios > audioPlay (stock) 1`] = `
       {
         "body": {
           "application_name": "app",
-          "stock_path": "beep",
+          "stock_path": "shared/volume_change.snd",
         },
         "headers": {
           "authorization": "Bearer token",
@@ -5148,7 +5148,7 @@ exports[`scenarios > audioPlay (stock) 1`] = `
       {
         "body": {
           "application_name": "app",
-          "stock_path": "beep",
+          "stock_path": "shared/volume_change.snd",
         },
         "headers": {
           "authorization": "Bearer token",
@@ -5184,7 +5184,7 @@ exports[`scenarios > audioPlay (stock) 1`] = `
       {
         "body": {
           "application_name": "app",
-          "stock_path": "beep",
+          "stock_path": "shared/volume_change.snd",
         },
         "headers": {
           "authorization": "Bearer token",
@@ -5216,7 +5216,7 @@ exports[`scenarios > audioPlay (stock) 1`] = `
       {
         "body": {
           "application_name": "app",
-          "stock_path": "beep",
+          "stock_path": "shared/volume_change.snd",
         },
         "headers": {
           "authorization": "Bearer token",
@@ -5252,7 +5252,7 @@ exports[`scenarios > audioPlay (stock) 1`] = `
       {
         "body": {
           "application_name": "app",
-          "stock_path": "beep",
+          "stock_path": "shared/volume_change.snd",
         },
         "headers": {
           "authorization": "Bearer token",

@@ -451,7 +451,7 @@ export class BusyBar {
    * @param {AudioPlayParams} params - Parameters for audio playback.
    *   @param {AudioPlayParams['application_name']} params.application_name - Application name.
    *   @param {string} [params.path] - Path to the audio file within the app's assets directory.
-   *   @param {string} [params.stock_path] - Stock audio file name. Mutually exclusive with `path`.
+   *   @param {string} [params.stock_path] - Path to a stock sound in the `<folder>/<file>.snd` format, for example `shared/volume_change.snd`. Mutually exclusive with `path`.
    * @param {RequestOptions} [options] - Optional request options.
    *   @param {RequestOptions['timeout']} [options.timeout] - Request timeout in milliseconds.
    *   @param {RequestOptions['signal']} [options.signal] - AbortSignal to cancel the request.

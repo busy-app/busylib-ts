@@ -86,7 +86,12 @@ const cases: Case[] = [
 
   // audio
   { method: 'audioPlay', variant: 'path', endpoint: 'POST /audio/play', call: (bar, o) => bar.audioPlay({ application_name: 'app', path: 'a.snd' }, o) },
-  { method: 'audioPlay', variant: 'stock', endpoint: 'POST /audio/play', call: (bar, o) => bar.audioPlay({ application_name: 'app', stock_path: 'beep' }, o) },
+  {
+    method: 'audioPlay',
+    variant: 'stock',
+    endpoint: 'POST /audio/play',
+    call: (bar, o) => bar.audioPlay({ application_name: 'app', stock_path: 'shared/volume_change.snd' }, o)
+  },
   { method: 'audioStop', endpoint: 'DELETE /audio/play', call: (bar, o) => bar.audioStop(o) },
   { method: 'audioVolumeGet', endpoint: 'GET /audio/volume', call: (bar, o) => bar.audioVolumeGet(o) },
   { method: 'audioVolumeSet', endpoint: 'POST /audio/volume', call: (bar, o) => bar.audioVolumeSet({ volume: 50 }, o) },
